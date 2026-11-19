@@ -1,2 +1,2 @@
-cd ".\Loja Virtual"
+cd "D:\Workspace\Projetos Frontend\Loja Virtual"
 npm run dev
