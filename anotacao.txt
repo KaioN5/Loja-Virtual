@@ -1,2 +1,2 @@
-cd "D:\Workspace\Projetos Frontend\Loja Virtual"
+Execute na raiz do repositório:
 npm run dev
