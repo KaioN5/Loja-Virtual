@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>loja-virtual</title>
+    <title>Loja Virtual</title>
     
     <link rel="stylesheet" href="style.css" />
     
@@ -12,91 +12,46 @@
 
 
 </head>
-<body>
-    <section id="carrinho" class="fixed top-0 right-[-360px] bg-indigo-950 h-screen w-[360px] text-slate-200"></section>
-    
-    <div id="cabecalho-carrinho" class="flex justify-between m-4">
-        <p>Meu Carrinho</p>
-        <button id="fechar-carrinho"><i class="fa-sharp fa-regular fa-circle-xmark"></i></button>
-    </div>
-    
-    <section id="produtos-carrinho">
-        <p>Casaco Branco</p>
-        <p>Casaco Reto com Lã</p>
-        <p>Jaqueta com Efeito Camurça</p>
-    </section>
-    
-    <p id="preco-total">R$ 200</p>
-    <button class="finalizar-compra bg-slate-200 text-slate-200 p-1">Finalizar Compra</button>
+<body class="min-h-screen bg-slate-100">
+    <section
+        id="carrinho"
+        class="fixed inset-y-0 right-0 z-50 flex w-[360px] max-w-full translate-x-full flex-col bg-indigo-950 text-slate-200 shadow-xl transition-transform duration-300"
+        aria-label="Meu carrinho"
+        aria-hidden="true"
+    >
+        <div id="cabecalho-carrinho" class="flex items-center justify-between border-b border-indigo-800 p-5">
+            <p class="text-lg font-semibold">Meu Carrinho</p>
+            <button id="fechar-carrinho" type="button" aria-label="Fechar carrinho">
+                <i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
 
-    <header class="flex bg-indigo-950 p-2 justify-between items-end mx-2">
-        <img class='h-16' src="./assets/logo/hashtag.svg" alt="Logo">
+        <section id="produtos-carrinho" class="flex-1 space-y-4 overflow-y-auto p-5">
+            <p>Casaco Branco</p>
+            <p>Casaco Reto com Lã</p>
+            <p>Jaqueta com Efeito Camurça</p>
+        </section>
+
+        <div class="space-y-4 border-t border-indigo-800 p-5">
+            <p id="preco-total" class="text-lg font-semibold">Total: R$ 200</p>
+            <button class="finalizar-compra w-full rounded bg-slate-100 p-3 font-semibold text-indigo-950" type="button">
+                Finalizar Compra
+            </button>
+        </div>
+    </section>
+
+    <header class="mx-2 flex items-end justify-between bg-indigo-950 p-2">
+        <img class="h-16" src="./assets/logo/hashtag.svg" alt="Logo">
 
         <div class="text-slate-200 flex gap-2">
-            <button><i class="fa-solid fa-cart-shopping"></i></button>
+            <button id="abrir-carrinho"><i class="fa-solid fa-cart-shopping"></i></button>
             <button><i class="fa-solid fa-user"></i></button>
         </div>
     </header>
 
     <main>
-        <section id="container-produtos" class="flex flex-wrap">
-            <div id="card-produto-1">
-                <img src="./assets/img/product-1.jpg" alt="Produto 1 do Magazine Luiza Hashtag." style="height: 300px;">
-                <p>Zara</p>
-                <p>Casaco Branco</p>
-                <p>R$ 70</p>
-                <button>Adicionar</button>
-            </div>
-            <div id="card-produto-2">
-                <img src="./assets/img/product-2.jpg" alt="Produto 2 do Magazine Luiza Hashtag." style="height: 300px;">
-                <p>Zara</p>
-                <p>Casaco Reto com Lã</p>
-                <p>R$ 110</p>
-                <button>Adicionar</button>
-            </div>
-            <div id="card-produto-3">
-                <img src="./assets/img/product-3.jpg" alt="Produto 3 do Magazine Luiza Hashtag." style="height: 300px;">
-                <p>Zara</p>
-                <p>Jaqueta com Efeito Camurça</p>
-                <p>R$ 60</p>
-                <button>Adicionar</button>
-            </div>
-            <div id="card-produto-4">
-                <img src="./assets/img/product-4.jpg" alt="Produto 4 do Magazine Luiza Hashtag." style="height: 300px;">
-                <p>Zara</p>
-                <p>Sobretudo com Mescla de Lã</p>
-                <p>R$ 160</p>
-                <button>Adicionar</button>
-            </div>
-            <div id="card-produto-5">
-                <img src="./assets/img/product-5.jpg" alt="Produto 5 do Magazine Luiza Hashtag." style="height: 300px;">
-                <p>Zara</p>
-                <p>Camiseta Larga Acolchoada de Veludo Cotelê</p>
-                <p>R$ 110</p>
-                <button>Adicionar</button>
-            </div>
-            <div id="card-produto-6">
-                <img src="./assets/img/product-6.jpg" alt="Produto 6 do Magazine Luiza Hashtag." style="height: 300px;">
-                <p>Zara</p>
-                <p>Camiseta Lã com Botôes</p>
-                <p>R$ 170</p>
-                <button>Adicionar</button>
-            </div>
-            <div id="card-produto-7">
-                <img src="./assets/img/product-7.jpg" alt="Produto 7 do Magazine Luiza Hashtag." style="height: 300px;">
-                <p>Zara</p>
-                <p>Casaco com Botôes</p>
-                <p>R$ 75</p>
-                <button>Adicionar</button>
-            </div>
-            <div id="card-produto-8">
-                <img src="./assets/img/product-8.jpg" alt="Produto 8 do Magazine Luiza Hashtag." style="height: 300px;">
-                <p>Zara</p>
-                <p>Colete Comprido com Cinto</p>
-                <p>R$ 70</p>
-                <button>Adicionar</button>
-            </div>     
-        </section>    
-</main>
+        <section id="container-produtos" class="mx-auto flex max-w-7xl flex-wrap justify-center gap-4 p-4"></section>
+    </main>
+    <script type="module" src="./main.js"></script>
 </body>
 </html>
