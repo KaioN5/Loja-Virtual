@@ -34,6 +34,9 @@ export function inicializarCarrinho() {
         style: "currency",
         currency: "BRL",
     });
+    const atualizarTotal = () => {
+        precoTotal.textContent = `Total: ${formatadorMoeda.format(total)}`;
+    };
 
     return (produto) => {
         containerProdutosCarrinho.insertAdjacentHTML(
@@ -41,15 +44,36 @@ export function inicializarCarrinho() {
             `
                 <article class="flex items-center gap-4 rounded-lg bg-slate-100 p-2">
                     <img src="./assets/img/${produto.imagem}" alt="${produto.nome}" class="h-24 rounded-lg">
-                    <div class="py-2">
+                    <div class="min-w-0 flex-1 py-2">
                         <p class="text-sm text-slate-900">${produto.nome}</p>
                         <p class="text-lg text-green-700">${formatadorMoeda.format(produto.preco)}</p>
                     </div>
+                    <button class="self-start text-slate-500 hover:text-red-600" type="button" data-remover-produto aria-label="Remover ${produto.nome} do carrinho">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
                 </article>
             `,
         );
 
+        const itemCarrinho = containerProdutosCarrinho.lastElementChild;
+
+        if (!itemCarrinho) {
+            throw new Error("Não foi possível adicionar o produto ao carrinho.");
+        }
+
+        const botaoRemover = itemCarrinho.querySelector("[data-remover-produto]");
+
+        if (!botaoRemover) {
+            throw new Error("Não foi possível inicializar a remoção do produto.");
+        }
+
+        botaoRemover.addEventListener("click", () => {
+            itemCarrinho.remove();
+            total -= produto.preco;
+            atualizarTotal();
+        });
+
         total += produto.preco;
-        precoTotal.textContent = `Total: ${formatadorMoeda.format(total)}`;
+        atualizarTotal();
     };
 }
